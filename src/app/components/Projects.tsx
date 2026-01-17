@@ -58,6 +58,7 @@ export default function Projects() {
             ))}
             </div>
 
+            <div className="flex justify-center"><div className="mt-20 w-5/6 h-1 bg-bsblack"></div></div>
         </section>
     )
 }

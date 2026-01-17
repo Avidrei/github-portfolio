@@ -20,11 +20,13 @@ export default function Home() {
       {/* Section : Skills / Tech Stack */}
       <Reveal><Skills /></Reveal>
       </div>
-      
+
       {/* Section : Projects */}
       <Reveal><Projects /></Reveal>
 
-      {/* Section : Skills */}
+      {/* Section : Work and Organizational Experience*/}
+      
+      {/* Section : Education */}
     </main>
   );
 }
