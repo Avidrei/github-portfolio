@@ -32,7 +32,7 @@ export default function Showcase({ slides }: ShowcaseProps) {
   );
 
   return (
-    <div role="group" aria-roledescription="carousel" aria-label="Featured projects" className="panel overflow-hidden">
+    <div role="group" aria-roledescription="carousel" aria-label="Featured projects" className="panel pop overflow-hidden [--pop:1.012]">
       <div className="flex items-center gap-2 border-b border-bswhite/12 px-3 py-1.5 sm:px-5 sm:py-2.5">
         <div className="flex flex-1 gap-1 sm:gap-3">
           {slides.map((slide, index) => (

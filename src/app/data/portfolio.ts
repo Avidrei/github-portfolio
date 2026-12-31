@@ -20,7 +20,7 @@ export const stack: { name: string; items: Tech[] }[] = [
       { name: "JavaScript", usedIn: "Cornelia Charms and my thesis demo" },
       { name: "Go", usedIn: "backend work at Xenon Health" },
       { name: "Java", usedIn: "small games I make for fun" },
-      { name: "Lua", usedIn: "" },
+      { name: "Lua", usedIn: "creating some Roblox games" },
     ],
   },
   {
@@ -29,14 +29,14 @@ export const stack: { name: string; items: Tech[] }[] = [
       { name: "React", usedIn: "DevHub, R.E.I., Cornelia Charms and this site" },
       { name: "Next.js", usedIn: "R.E.I., Cornelia Charms, S.M.I.L.E. and this site" },
       { name: "FastAPI", usedIn: "Xenon Health, DevHub and R.E.I." },
-      { name: "PostgreSQL", usedIn: "Xenon Health, DevHub and Enrollment Forecasting" },
+      { name: "PostgreSQL", usedIn: "Xenon Health, DevHub and USTAP" },
     ],
   },
   {
     name: "AI and cloud",
     items: [
       { name: "PyTorch", usedIn: "my thesis, to train and evaluate image models" },
-      { name: "Microsoft Azure", usedIn: "Xenon Health and Enrollment Forecasting" },
+      { name: "Microsoft Azure", usedIn: "Xenon Health and USTAP" },
     ],
   },
 ];
@@ -83,7 +83,8 @@ export type FeaturedProject = {
   title: string;
   subtitle: string;
   role?: string;
-  story: { label: string; text: string }[];
+  summary: string;
+  details: { label: string; text: string }[];
   stack: string[];
   links: ProjectLink[];
 };
@@ -93,11 +94,12 @@ export const featured: FeaturedProject[] = [
     id: "devhub",
     title: "DevHub",
     subtitle: "Keeps documentation in step with the code",
-    story: [
-      { label: "Problem", text: "Documentation falls behind the code it describes." },
-      { label: "My part", text: "I built an agent that follows merged pull requests, finds the documents they affect and drafts the updates." },
-      { label: "Key decision", text: "Ordinary code gathers and checks, AI writes, and a person can review each draft." },
-      { label: "Outcome", text: "A working internal tool, still in development." },
+    summary:
+      "Documentation falls behind as code changes. DevHub follows merged pull requests, finds the documents they affect and drafts the updates.",
+    details: [
+      { label: "What I built", text: "The AI agent, a page for reviewing its drafts and a pull request tracker." },
+      { label: "How it works", text: "Ordinary code gathers the facts and checks each draft, AI does the writing, and people can review it." },
+      { label: "Result", text: "A working MVP, built as an internal tool." },
     ],
     stack: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Claude"],
     links: [],
@@ -107,11 +109,12 @@ export const featured: FeaturedProject[] = [
     title: "R.E.I.",
     subtitle: "Answers questions about a codebase",
     role: "AI Engineer, Full-Stack Developer",
-    story: [
-      { label: "Problem", text: "Finding your way around an unfamiliar codebase takes time." },
-      { label: "My part", text: "I built the repository parsing, semantic retrieval, context management and observability." },
-      { label: "Key decision", text: "FAISS finds the relevant code before Gemini answers, so replies are based on the repository." },
-      { label: "Outcome", text: "One workspace for exploring code and getting AI help with it." },
+    summary:
+      "Finding your way around an unfamiliar codebase takes time. R.E.I. lets you ask about a repository in plain words and answers from its code.",
+    details: [
+      { label: "What I built", text: "Repository parsing, semantic search, context management and observability." },
+      { label: "How it works", text: "FAISS finds the relevant code first, then Gemini uses it to answer." },
+      { label: "Result", text: "One workspace for exploring code and getting AI help with it." },
     ],
     stack: ["Next.js", "FastAPI", "Gemini", "FAISS"],
     links: [],
@@ -121,11 +124,12 @@ export const featured: FeaturedProject[] = [
     title: "Cornelia Charms",
     subtitle: "An online store with AI built in",
     role: "Full-Stack Developer, AI Engineer",
-    story: [
-      { label: "Problem", text: "A small business selling handmade charms needed to reach and support customers online." },
-      { label: "My part", text: "I built the storefront, backend services and analytics dashboards." },
-      { label: "Key decision", text: "Gemini handles support, recommendations and searches in the shopper's own words." },
-      { label: "Outcome", text: "One platform for selling, customer support and analytics." },
+    summary:
+      "A small business selling handmade charms needed a home online. This store lets customers browse and get help, and shows the owner how sales are going.",
+    details: [
+      { label: "What I built", text: "The storefront, backend services and analytics dashboards." },
+      { label: "How it works", text: "Gemini handles support, recommendations and searches in the shopper's own words." },
+      { label: "Result", text: "Selling, customer support and analytics in one place." },
     ],
     stack: ["Next.js", "FastAPI", "Gemini", "Supabase"],
     links: [{ label: "Live site", href: "https://cornelia-charms.vercel.app/" }],

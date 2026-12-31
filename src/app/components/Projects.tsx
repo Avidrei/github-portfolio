@@ -18,8 +18,10 @@ function FeaturedSlide({ project }: { project: FeaturedProject }) {
         <p className="mt-1 text-bssilver">{project.subtitle}</p>
         {project.role && <p className="mt-1 text-sm text-bsaccent">{project.role}</p>}
 
-        <dl className="mt-5 space-y-3 text-sm leading-6">
-          {project.story.map((item) => (
+        <p className="mt-4 leading-7">{project.summary}</p>
+
+        <dl className="mt-5 space-y-3 border-t border-bswhite/12 pt-5 text-sm leading-6">
+          {project.details.map((item) => (
             <div key={item.label} className="sm:grid sm:grid-cols-[6.5rem_1fr] sm:gap-3">
               <dt className="font-medium">{item.label}</dt>
               <dd className="text-bssilver">{item.text}</dd>
@@ -27,8 +29,14 @@ function FeaturedSlide({ project }: { project: FeaturedProject }) {
           ))}
         </dl>
 
-        <p className="mt-5 border-t border-bswhite/12 pt-4 text-sm leading-6">{project.stack.join(", ")}</p>
-        <div className="mt-2">
+        <ul aria-label="Built with" className="mt-5 flex flex-wrap gap-2 text-xs">
+          {project.stack.map((tech) => (
+            <li key={tech} className="rounded-md border border-bswhite/15 px-2.5 py-1">
+              {tech}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-3">
           <ProjectLinks title={project.title} links={project.links} />
         </div>
       </div>
@@ -57,7 +65,7 @@ function ForecastArt() {
 
 function SecondaryCard({ project }: { project: SecondaryProject }) {
   return (
-    <article className="panel flex h-full flex-col overflow-hidden transition-colors hover:border-bswhite/30">
+    <article className="panel pop flex h-full flex-col overflow-hidden [--pop:1.03]">
       <div className="relative h-32 border-b border-bswhite/12">
         {project.image ? (
           <Image
