@@ -29,14 +29,14 @@ export const stack: { name: string; items: Tech[] }[] = [
       { name: "React", usedIn: "DevHub, R.E.I., Cornelia Charms and this site" },
       { name: "Next.js", usedIn: "R.E.I., Cornelia Charms, S.M.I.L.E. and this site" },
       { name: "FastAPI", usedIn: "Xenon Health, DevHub and R.E.I." },
-      { name: "PostgreSQL", usedIn: "Xenon Health, DevHub and USTAP" },
+      { name: "PostgreSQL", usedIn: "Xenon Health, DevHub and U.S.T.A.P." },
     ],
   },
   {
     name: "AI and cloud",
     items: [
       { name: "PyTorch", usedIn: "my thesis, to train and evaluate image models" },
-      { name: "Microsoft Azure", usedIn: "Xenon Health and USTAP" },
+      { name: "Microsoft Azure", usedIn: "Xenon Health and U.S.T.A.P." },
     ],
   },
 ];
@@ -107,7 +107,7 @@ export const featured: FeaturedProject[] = [
   {
     id: "rei",
     title: "R.E.I.",
-    subtitle: "Answers questions about a codebase",
+    subtitle: "Retrieval & Execution Interface for AI Reasoning",
     role: "AI Engineer, Full-Stack Developer",
     summary:
       "Finding your way around an unfamiliar codebase takes time. R.E.I. lets you ask about a repository in plain words and answers from its code.",
@@ -138,6 +138,7 @@ export const featured: FeaturedProject[] = [
 
 export type SecondaryProject = {
   title: string;
+  fullName?: string; // what an acronym stands for
   kind: string;
   description: string;
   stack: string[];
@@ -147,23 +148,25 @@ export type SecondaryProject = {
 
 export const secondary: SecondaryProject[] = [
   {
-    title: "SCC Detection Using ConvNeXT and CoAtNet",
+    title: "SCC Detection in Low-Quality Histopathology Images",
     kind: "Undergraduate thesis",
     description:
-      "Compares image models for detecting SCC in histopathology images, with stain normalization, cross-validation and Grad‑CAM heatmaps.",
+      "Detects squamous cell carcinoma, a skin cancer, with ConvNeXt and CoAtNet. Stain normalization evens out the images, and Grad‑CAM shows what the models focus on.",
     stack: ["PyTorch", "scikit-learn", "React"],
     image: "/images/Thesis.png",
     links: [{ label: "GitHub", href: "https://github.com/Avidrei/SCC_ML" }],
   },
   {
-    title: "Student Enrollment Forecasting & Resource Allocation",
-    kind: "Predictive analytics",
-    description: "Forecasts enrollment trends and presents them in dashboards that support resource planning.",
+    title: "U.S.T.A.P.",
+    fullName: "UST Analytics Project",
+    kind: "Enrollment forecasting",
+    description: "Predicts student enrollment and presents the forecasts in dashboards, so university offices can plan their resources.",
     stack: ["Next.js", "PostgreSQL", "Docker", "Azure"],
     links: [],
   },
   {
     title: "S.M.I.L.E.",
+    fullName: "Scheduling, Management and Information Logs Engine",
     kind: "Clinic management",
     description:
       "Centralizes patient records across a dental clinic's branches and automates scheduling, improving operational efficiency by 50%.",

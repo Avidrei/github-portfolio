@@ -6,6 +6,18 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import Showcase from "./Showcase";
 
+function StackTags({ stack }: { stack: string[] }) {
+  return (
+    <ul aria-label="Built with" className="flex flex-wrap gap-2 text-xs">
+      {stack.map((tech) => (
+        <li key={tech} className="rounded-md border border-bswhite/15 px-2.5 py-1">
+          {tech}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function FeaturedSlide({ project }: { project: FeaturedProject }) {
   return (
     <div className="grid h-full lg:grid-cols-[1.2fr_1fr]">
@@ -13,7 +25,7 @@ function FeaturedSlide({ project }: { project: FeaturedProject }) {
         <ProjectVisual id={project.id} />
       </div>
 
-      <div className="p-5 sm:p-8">
+      <div className="p-5 sm:p-8 lg:flex lg:flex-col lg:justify-center">
         <h3 className="text-2xl font-semibold">{project.title}</h3>
         <p className="mt-1 text-bssilver">{project.subtitle}</p>
         {project.role && <p className="mt-1 text-sm text-bsaccent">{project.role}</p>}
@@ -29,14 +41,8 @@ function FeaturedSlide({ project }: { project: FeaturedProject }) {
           ))}
         </dl>
 
-        <ul aria-label="Built with" className="mt-5 flex flex-wrap gap-2 text-xs">
-          {project.stack.map((tech) => (
-            <li key={tech} className="rounded-md border border-bswhite/15 px-2.5 py-1">
-              {tech}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-3">
+        <div className="mt-5 space-y-3">
+          <StackTags stack={project.stack} />
           <ProjectLinks title={project.title} links={project.links} />
         </div>
       </div>
@@ -82,9 +88,10 @@ function SecondaryCard({ project }: { project: SecondaryProject }) {
       <div className="flex flex-1 flex-col p-5">
         <p className="text-xs text-bsaccent">{project.kind}</p>
         <h3 className="mt-1 leading-snug font-semibold">{project.title}</h3>
+        {project.fullName && <p className="mt-1 text-xs leading-5">{project.fullName}</p>}
         <p className="mt-2 text-sm leading-6 text-bssilver">{project.description}</p>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-4 text-xs">
-          <p>{project.stack.join(", ")}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4">
+          <StackTags stack={project.stack} />
           <ProjectLinks title={project.title} links={project.links} />
         </div>
       </div>
