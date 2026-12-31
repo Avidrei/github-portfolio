@@ -1,39 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Poppins, Pixelify_Sans, Montserrat} from "next/font/google";
+import { Pixelify_Sans, Poppins } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+import Footer from "./components/Footer";
+import NavBar from "./components/NavBar";
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-})
+  weight: ["400", "500", "600"],
+});
 
-const pixelify_sans = Pixelify_Sans({
+// Used for the greeting only
+const pixelifySans = Pixelify_Sans({
   variable: "--font-pixelify-sans",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: "400",
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const title = "Avidrei | Software Engineer in Backend, AI and Data";
+const description =
+  "Portfolio of Avidrei, a software engineer working on backend systems, LLM and RAG applications, and data science.";
 
 export const metadata: Metadata = {
-  title: "Avidrei Portfolio",
-  description: "a portfolio of the developer",
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
 };
 
 export default function RootLayout({
@@ -42,11 +33,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} ${pixelify_sans.variable} ${montserrat.variable} antialiased`}
+        className={`${poppins.variable} ${pixelifySans.variable} bg-bsblack font-sans text-bswhite antialiased`}
       >
+        <NavBar />
         {children}
+        <Footer />
       </body>
     </html>
   );

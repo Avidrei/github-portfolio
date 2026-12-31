@@ -1,64 +1,109 @@
+import Image from "next/image";
+import { featured, secondary, type FeaturedProject, type SecondaryProject } from "../data/portfolio";
+import ProjectLinks from "./ProjectLinks";
+import ProjectVisual from "./ProjectVisual";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+import Showcase from "./Showcase";
+
+function FeaturedSlide({ project }: { project: FeaturedProject }) {
+  return (
+    <div className="grid h-full lg:grid-cols-[1.2fr_1fr]">
+      <div className="border-bswhite/12 max-lg:border-b lg:border-r">
+        <ProjectVisual id={project.id} />
+      </div>
+
+      <div className="p-5 sm:p-8">
+        <h3 className="text-2xl font-semibold">{project.title}</h3>
+        <p className="mt-1 text-bssilver">{project.subtitle}</p>
+        {project.role && <p className="mt-1 text-sm text-bsaccent">{project.role}</p>}
+
+        <dl className="mt-5 space-y-3 text-sm leading-6">
+          {project.story.map((item) => (
+            <div key={item.label} className="sm:grid sm:grid-cols-[6.5rem_1fr] sm:gap-3">
+              <dt className="font-medium">{item.label}</dt>
+              <dd className="text-bssilver">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p className="mt-5 border-t border-bswhite/12 pt-4 text-sm leading-6">{project.stack.join(", ")}</p>
+        <div className="mt-2">
+          <ProjectLinks title={project.title} links={project.links} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Stands in for a screenshot: rising bars, with the forecast in the accent color.
+function ForecastArt() {
+  const bars = [22, 30, 38, 52, 60, 74, 86];
+  return (
+    <svg aria-hidden="true" viewBox="0 0 140 56" preserveAspectRatio="none" className="size-full p-5">
+      {bars.map((height, index) => (
+        <rect
+          key={height}
+          x={index * 20 + 4}
+          y={56 - height * 0.6}
+          width="12"
+          height={height * 0.6}
+          className={index > 4 ? "fill-bsaccent" : "fill-bswhite/35"}
+        />
+      ))}
+    </svg>
+  );
+}
+
+function SecondaryCard({ project }: { project: SecondaryProject }) {
+  return (
+    <article className="panel flex h-full flex-col overflow-hidden transition-colors hover:border-bswhite/30">
+      <div className="relative h-32 border-b border-bswhite/12">
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={`Screenshot of ${project.title}`}
+            fill
+            sizes="(min-width: 768px) 360px, 100vw"
+            className="object-cover object-top"
+          />
+        ) : (
+          <ForecastArt />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-xs text-bsaccent">{project.kind}</p>
+        <h3 className="mt-1 leading-snug font-semibold">{project.title}</h3>
+        <p className="mt-2 text-sm leading-6 text-bssilver">{project.description}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-4 text-xs">
+          <p>{project.stack.join(", ")}</p>
+          <ProjectLinks title={project.title} links={project.links} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Projects() {
-    
-    {/* Project Cells Array */}
-    const projects = [
-    {
-        title: "S.M.I.L.E. System",  
-        image: "/images/Smile.png",       
-        description: "Also known as Scheduling, Management and Information Logs Engine, is a web application for a dental clinic named Smile Solutions Corporation that streamline booking operations and upgrade record management through provision of a cloud storage accessible to all of the company's branches",
-        link: "https://smile-two.vercel.app",
-    },
-    {
-        title: "Cornelia Charms Website",
-        image: "/images/Cornelia.png",
-        description: "E-commerce web application for a handmade charms accessories store for enhancing marketing operations, viewing and generating business analytics, and providing a digital storage system.",
-        link: "https://cornelia-charms-next.vercel.app/",
-    },
-        {
-        title: "SCC Detection System",
-        image: "/images/Thesis.png",
-        description: "A finished thesis project that employs the usage of Hybrid CNN-ViT architectures for efficient and capable SCC detection through preprocessed histopathological images.",
-        link: "https://github.com/Avidrei/SCC_ML",
-    },
-    // Add more projects as needed
-    ];
-    
-    return (
-        <section className="flex flex-col bg-bswhite min-h-screen my-10 mx-12">
-            <div className="flex flex-col text-right ">
-                <h2 className="text-6xl text-bsblack font-pix font-medium mb-10">Projects</h2>
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
-                <div
-                key={project.title}
-                className="m-3 p-7 border border-bssilver rounded-lg hover:shadow-lg transition-shadow bg-bsblack flex flex-col"
-                >
-                <h3 className="text-2xl font-pix font-semibold text-bswhite mb-4">
-                    {project.title}
-                </h3>
-
-                <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-60 object-cover rounded-md"
-                />
-
-                <p className="text-bswhite text-justify font-mont font-normal mt-6 mb-6">
-                    {project.description}
-                </p>
-
-                <a
-                    href={project.link}
-                    className="text-bsgold font-mont font-medium hover:underline mt-auto"
-                >
-                    View Project
-                </a>
-                </div>
-            ))}
-            </div>
-
-            <div className="flex justify-center"><div className="mt-20 w-5/6 h-1 bg-bsblack"></div></div>
-        </section>
-    )
+  return (
+    <section id="projects">
+      <div className="mx-auto max-w-6xl px-6 py-10">
+        <SectionHeading title="Projects" />
+        <Reveal className="mt-6">
+          <Showcase
+            slides={featured.map((project) => ({
+              id: project.id,
+              title: project.title,
+              content: <FeaturedSlide project={project} />,
+            }))}
+          />
+        </Reveal>
+        <Reveal className="mt-4 grid gap-4 md:grid-cols-3">
+          {secondary.map((project) => (
+            <SecondaryCard key={project.title} project={project} />
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
 }
