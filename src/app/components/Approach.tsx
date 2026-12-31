@@ -4,7 +4,7 @@ import SectionHeading from "./SectionHeading";
 export default function Approach() {
   return (
     <section id="approach">
-      <div className="mx-auto max-w-6xl px-6 py-10">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 sm:py-10">
         <SectionHeading title="How I work" />
         <div className="relative mt-8">
           {/* Connects the four steps and fills in as the section scrolls into view */}

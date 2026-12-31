@@ -5,7 +5,7 @@ import TechStack from "./TechStack";
 export default function About() {
   return (
     <section id="about">
-      <Reveal className="mx-auto max-w-6xl px-6 pt-14 pb-10">
+      <Reveal className="mx-auto max-w-6xl px-5 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10">
         <SectionHeading title="About" />
         <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
           <div className="space-y-4 leading-7 text-bssilver">

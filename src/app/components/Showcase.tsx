@@ -23,7 +23,7 @@ export default function Showcase({ slides }: ShowcaseProps) {
       aria-label={direction === 1 ? "Next project" : "Previous project"}
       disabled={direction === 1 ? active === slides.length - 1 : active === 0}
       onClick={() => goTo(active + direction)}
-      className="cursor-pointer rounded-lg border border-bswhite/20 p-2.5 transition-colors hover:border-bsaccent hover:text-bsaccent disabled:pointer-events-none disabled:opacity-35"
+      className="cursor-pointer rounded-lg border border-bswhite/20 p-2.5 pointer-coarse:p-3.5 transition-colors hover:border-bsaccent hover:text-bsaccent disabled:pointer-events-none disabled:opacity-35"
     >
       <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 fill-none stroke-current stroke-2 ${direction === 1 ? "" : "rotate-180"}`}>
         <path d="M3 8h10M9 4l4 4-4 4" />
@@ -33,7 +33,7 @@ export default function Showcase({ slides }: ShowcaseProps) {
 
   return (
     <div role="group" aria-roledescription="carousel" aria-label="Featured projects" className="panel overflow-hidden">
-      <div className="flex items-center gap-2 border-b border-bswhite/12 px-3 py-2.5 sm:px-5">
+      <div className="flex items-center gap-2 border-b border-bswhite/12 px-3 py-1.5 sm:px-5 sm:py-2.5">
         <div className="flex flex-1 gap-1 sm:gap-3">
           {slides.map((slide, index) => (
             <button
@@ -41,7 +41,7 @@ export default function Showcase({ slides }: ShowcaseProps) {
               type="button"
               aria-current={index === active ? "true" : undefined}
               onClick={() => goTo(index)}
-              className="group flex cursor-pointer flex-col gap-2 rounded-md px-2 py-1.5 text-left text-xs font-medium text-bssilver transition-colors hover:text-bswhite aria-[current]:text-bswhite sm:text-sm"
+              className="group flex cursor-pointer flex-col justify-center gap-2 rounded-md px-2 py-1.5 pointer-coarse:min-h-11 text-left text-[13px] font-medium text-bssilver transition-colors hover:text-bswhite aria-[current]:text-bswhite sm:text-sm"
             >
               {slide.title}
               <span aria-hidden="true" className="h-0.5 w-full origin-left scale-x-25 bg-bswhite/40 transition-[scale,background-color] duration-300 group-aria-[current]:scale-x-100 group-aria-[current]:bg-bsaccent" />

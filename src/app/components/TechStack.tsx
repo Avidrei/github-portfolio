@@ -39,7 +39,7 @@ export default function TechStack() {
                   type="button"
                   aria-pressed={selected === tech}
                   onClick={() => setSelected(tech)}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-bswhite/12 px-3 py-1.5 text-sm transition-colors hover:border-bswhite/40 aria-pressed:border-bsaccent aria-pressed:bg-bsaccent/15"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-bswhite/12 px-3 py-1.5 text-sm pointer-coarse:min-h-11 transition-colors hover:border-bswhite/40 aria-pressed:border-bsaccent aria-pressed:bg-bsaccent/15"
                 >
                   <span aria-hidden="true" className="text-base text-bsaccent">{icons[tech.name]}</span>
                   {tech.name}

@@ -18,10 +18,17 @@
   --font-pix: var(--font-pixelify-sans);
 }
 
+/* Wide but short: a phone on its side */
+@custom-variant landscape-phone (@media (orientation: landscape) and (max-height: 500px));
+
 @layer base {
   html {
-    /* Keeps headings clear of the fixed NavBar */
-    scroll-padding-top: 3.5rem;
+    /* Keeps content clear of the fixed NavBar: at the bottom on phones, else at the top */
+    scroll-padding-block: 0 5.5rem;
+
+    @variant sm {
+      scroll-padding-block: 3.5rem 0;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -77,8 +84,9 @@
   background-position: center;
 }
 
-/* The tabs and arrows above it replace the scrollbar */
-.showcase-track {
+/* Tabs and arrows, or a card peeking in, show that these scroll */
+.showcase-track,
+.card-row {
   scrollbar-width: none;
 }
 

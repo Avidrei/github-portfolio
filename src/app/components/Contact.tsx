@@ -6,7 +6,7 @@ import { socialIcons } from "./SocialLinks";
 export default function Contact() {
   return (
     <section id="contact">
-      <div className="mx-auto max-w-6xl px-6 pt-10 pb-12">
+      <div className="mx-auto max-w-6xl px-5 pt-8 pb-10 sm:px-6 sm:pt-10 sm:pb-12">
         <SectionHeading title="Contact" />
         <p className="mt-5 text-bssilver">
           Working on something in backend, AI or data? I&apos;d like to hear about it.

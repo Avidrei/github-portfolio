@@ -5,7 +5,7 @@ import SectionHeading from "./SectionHeading";
 export default function Experience() {
   return (
     <section id="experience">
-      <div className="mx-auto max-w-6xl px-6 py-10">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 sm:py-10">
         <SectionHeading title="Experience" />
 
         <ol className="mt-4 divide-y divide-bswhite/12">
@@ -24,9 +24,9 @@ export default function Experience() {
                   ))}
                 </ul>
 
-                <dl className="flex flex-wrap gap-x-8 gap-y-3 lg:w-44 lg:flex-col">
+                <dl className="grid grid-cols-3 gap-x-4 gap-y-3 sm:flex sm:gap-x-8 lg:w-44 lg:flex-col">
                   {job.metrics.map((metric) => (
-                    <div key={metric.label} className="flex flex-col-reverse">
+                    <div key={metric.label} className="flex flex-col-reverse justify-end">
                       <dt className="text-xs text-bssilver">{metric.label}</dt>
                       <dd className="text-xl font-semibold">{metric.value}</dd>
                     </div>

@@ -64,7 +64,7 @@ function SecondaryCard({ project }: { project: SecondaryProject }) {
             src={project.image}
             alt={`Screenshot of ${project.title}`}
             fill
-            sizes="(min-width: 768px) 360px, 100vw"
+            sizes="(min-width: 768px) 360px, 320px"
             className="object-cover object-top"
           />
         ) : (
@@ -87,7 +87,7 @@ function SecondaryCard({ project }: { project: SecondaryProject }) {
 export default function Projects() {
   return (
     <section id="projects">
-      <div className="mx-auto max-w-6xl px-6 py-10">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 sm:py-10">
         <SectionHeading title="Projects" />
         <Reveal className="mt-6">
           <Showcase
@@ -98,9 +98,12 @@ export default function Projects() {
             }))}
           />
         </Reveal>
-        <Reveal className="mt-4 grid gap-4 md:grid-cols-3">
+        {/* A swipeable row below md, where the next card peeks in from the edge */}
+        <Reveal className="card-row mt-4 grid gap-4 max-md:-mx-5 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-5 max-md:auto-cols-[min(82%,20rem)] max-md:grid-flow-col max-md:overflow-x-auto max-md:px-5 md:grid-cols-3">
           {secondary.map((project) => (
-            <SecondaryCard key={project.title} project={project} />
+            <div key={project.title} className="snap-start">
+              <SecondaryCard project={project} />
+            </div>
           ))}
         </Reveal>
       </div>

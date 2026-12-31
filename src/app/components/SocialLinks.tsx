@@ -15,7 +15,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
     <ul className={`flex gap-1 ${className}`}>
       {socials.map((social) => (
         <li key={social.label}>
-          <ExternalLink href={social.href} label={social.label} className="block p-2 text-xl transition-colors">
+          <ExternalLink href={social.href} label={social.label} className="block p-2 text-xl pointer-coarse:p-3 transition-colors">
             {socialIcons[social.label]}
           </ExternalLink>
         </li>

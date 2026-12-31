@@ -10,7 +10,7 @@ export default function ProjectLinks({ title, links }: { title: string; links: P
           <ExternalLink
             href={link.href}
             label={`${link.label}: ${title}`}
-            className="inline-block py-1 text-bsaccent underline-offset-4 hover:underline"
+            className="inline-block py-1 text-bsaccent pointer-coarse:py-3 underline-offset-4 hover:underline"
           >
             {link.label} <span aria-hidden="true">&#8599;</span>
           </ExternalLink>
