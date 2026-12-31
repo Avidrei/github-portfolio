@@ -16,7 +16,7 @@ export const stack: { name: string; items: Tech[] }[] = [
     name: "Languages",
     items: [
       { name: "Python", usedIn: "Xenon Health, DevHub, R.E.I. and my thesis" },
-      { name: "TypeScript", usedIn: "DevHub and this site" },
+      { name: "TypeScript", usedIn: "DevHub and Portfolio" },
       { name: "JavaScript", usedIn: "Cornelia Charms and my thesis demo" },
       { name: "Go", usedIn: "backend work at Xenon Health" },
       { name: "Java", usedIn: "small games I make for fun" },
@@ -47,27 +47,30 @@ export const experience = [
   {
     company: "Xenon Health",
     role: "Software Developer Engineer Associate",
-    period: "Sep 2026 – Present",
-    metrics: [{ value: "15+", label: "pull requests delivered" }],
+    period: "SEPT 2026 – PRESENT",
+    metrics: [
+      { value: "50+", label: "pull requests delivered"},
+      { value: "100%", label: "of peer pull requests reviewed" },
+    ],
     points: [
-      "Extracted a microservice from a monolithic application, making it easier to maintain.",
+      "Extracted a microservice from a monolithic application, improving system architecture and scalability.",
       "Work on backend services in Go and FastAPI, using both Azure and AWS.",
-      "Migrated spreadsheet workflows into PostgreSQL databases on Azure.",
+      "Migrated spreadsheet workflows into PostgreSQL databases on Azure and added automation for data processing and reporting.",
       "Configured Azure CI/CD pipelines for integration testing and for staging and production deployments.",
     ],
   },
   {
-    company: "UST Office of Information and Communications Technology",
+    company: "University of Santo Tomas",
     role: "Software Engineer Intern",
-    period: "Mar – Jun 2026",
+    period: "MAR – JUN 2026",
     metrics: [
       { value: "30+", label: "pull requests delivered" },
-      { value: "60%", label: "of peer pull requests reviewed" },
+      { value: "75%", label: "of peer pull requests reviewed" },
       { value: "50%", label: "faster review turnaround" },
     ],
     points: [
-      "Designed and deployed a cloud analytics platform for enrollment forecasting.",
-      "Added role-based access control so university stakeholders could use it securely.",
+      "Built and launched a machine learning-driven forecasting model at a university scale, improving decision-making for involved stakeholders.",
+      "Designed a cloud analytics dashboard with role-based access control, giving university offices a secure way to plan resources from the forecasts.",
     ],
   },
 ];

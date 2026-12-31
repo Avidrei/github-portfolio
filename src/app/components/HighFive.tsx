@@ -56,7 +56,7 @@ export default function HighFive() {
         className="cursor-pointer p-1 transition-colors hover:text-bsaccentdeep"
       >
         {/* The key restarts the wave on every click */}
-        <svg key={count} aria-hidden="true" viewBox="0 0 14 15" shapeRendering="crispEdges" className="wave h-10 w-auto origin-bottom fill-current">
+        <svg key={count} aria-hidden="true" viewBox="0 0 14 15" shapeRendering="crispEdges" className="wave h-11 w-auto md:h-13 landscape-phone:h-10 origin-bottom fill-current">
           <path d={path} />
         </svg>
       </button>
