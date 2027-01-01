@@ -122,7 +122,6 @@ export const featured: FeaturedProject[] = [
     id: "rei",
     title: "R.E.I.",
     subtitle: "Retrieval & Execution Interface for AI Reasoning",
-    role: "AI Engineer, Full-Stack Developer",
     summary:
       "Finding your way around an unfamiliar codebase takes time. R.E.I. lets you ask about a repository in plain words and answers from its code.",
     details: [
@@ -137,7 +136,6 @@ export const featured: FeaturedProject[] = [
     id: "cornelia",
     title: "Cornelia Charms",
     subtitle: "An online store with AI built in",
-    role: "Full-Stack Developer, AI Engineer",
     summary:
       "A small business selling handmade charms needed a home online. This store lets customers browse and get help, and shows the owner how sales are going.",
     details: [
