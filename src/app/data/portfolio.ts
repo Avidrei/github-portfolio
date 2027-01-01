@@ -73,6 +73,20 @@ export const experience = [
       "Designed a cloud analytics dashboard with role-based access control, giving university offices a secure way to plan resources from the forecasts.",
     ],
   },
+  {
+    company: "Smile Solutions",
+    role: "Software Engineer (Part Time)",
+    period: "SEPT 2024 – MAY 2025",
+    metrics: [
+      { value: "50%", label: "improvement in operational efficiency" },
+      { value: "85%", label: "rating of user satisfaction" },
+    ],
+    points: [
+      "Developed a centralized patient record system across multiple branches, enhancing data accessibility and management.",
+      "Implemented an automated scheduling system, streamlining appointment management and reducing administrative workload.",
+      "Led the team in developing a user-friendly interface for both staff and patients, improving overall user experience.",
+    ],
+  },
 ];
 
 // Add a link only when the page is public.
